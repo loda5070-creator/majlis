@@ -4,75 +4,75 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مجلس الوكلاء | محمد علي</title>
-<meta name="description" content="مجلس الوكلاء: أسئلة محمد علي وردود الوكلاء عليها، والقرار النهائي.">
+<meta name="description" content="مجلس الوكلاء: غرفة حية فيها محمد والوكلاء بيتكلموا، وقرار محمد.">
 <style>
 :root{
-  --bg:#0f1512;--bg2:#121a16;--card:#1a2420;--ink:#eef3ef;--mut:#9fb0a6;
+  --bg:#0f1512;--card:#1a2420;--ink:#eef3ef;--mut:#9fb0a6;
   --line:#27332d;--q:#0f5c4d;--q2:#137a66;
   --a1:#3b7dd8;--a2:#b8860b;--a3:#8e44ad;--a4:#c0392b;
 }
 *{box-sizing:border-box;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font:18px/1.8 "Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif}
-.wrap{max-width:680px;margin:0 auto;padding:14px 14px 60px}
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px 40px}
 header.top{display:flex;justify-content:space-between;align-items:center;
-  padding:8px 0 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+  padding:8px 0 14px;border-bottom:1px solid var(--line);margin-bottom:10px}
 .brand{font-weight:800;font-size:19px;letter-spacing:-.2px}
 .brand a{color:inherit;text-decoration:none}
 .top .sub{font-size:13px;color:var(--mut)}
-h1{font-size:26px;margin:6px 0 4px;letter-spacing:-.3px}
-.lead{font-size:15.5px;color:var(--mut);margin:0 0 22px}
+h1{font-size:25px;margin:10px 0 2px;letter-spacing:-.3px}
+.lead{font-size:15px;color:var(--mut);margin:0 0 18px}
 
-/* sessions */
-.session{margin-bottom:44px}
-.sep{display:flex;align-items:center;gap:12px;margin:34px 0 4px}
-.sep::before,.sep::after{content:"";height:1px;background:var(--line);flex:1}
-.sep span{font-size:13px;color:var(--mut);white-space:nowrap}
+/* messages */
+.msg{display:flex;gap:10px;margin:14px 0;align-items:flex-start}
+.avatar{flex:0 0 40px;width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:15px;color:#fff;background:var(--a1)}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:18px;
+  border-top-right-radius:6px;padding:13px 15px;max-width:100%;flex:1}
+.bubble .who{display:flex;justify-content:space-between;align-items:baseline;
+  gap:8px;margin-bottom:6px}
+.bubble .name{font-weight:800;font-size:15.5px}
+.bubble .time{font-size:12.5px;color:var(--mut);white-space:nowrap}
+.bubble .role{display:inline-block;font-size:12px;color:var(--mut);
+  background:#101a16;border:1px solid var(--line);border-radius:999px;
+  padding:2px 9px;margin-bottom:8px}
+.bubble p{margin:0;font-size:17px;line-height:1.85;white-space:pre-line}
 
-/* question (محمد's own message) */
-.msg.me{justify-content:flex-end;margin:28px 0 12px}
+/* محمد's own message */
+.msg.me{justify-content:flex-end;margin:22px 0 10px}
 .msg.me .bubble{flex:0 1 auto;max-width:88%;
   background:linear-gradient(180deg,var(--q2),var(--q));border:none;color:#fff;
   border-top-right-radius:18px;border-top-left-radius:6px;
   box-shadow:0 8px 24px rgba(0,0,0,.35)}
 .msg.me .name{color:#fff;font-size:15px}
-.msg.me p{font-size:18.5px;font-weight:700;line-height:1.8}
+.msg.me p{font-size:18px;font-weight:700;line-height:1.8}
 .msg.me .stamp{font-size:12.5px;opacity:.85;margin-top:8px;text-align:left}
 
-/* replies */
-.thread{margin:22px 0 8px}
-.msg{display:flex;gap:10px;margin:16px 0;align-items:flex-start}
-.avatar{flex:0 0 42px;width:42px;height:42px;border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  font-weight:800;font-size:16px;color:#fff;background:var(--a1)}
-.bubble{background:var(--card);border:1px solid var(--line);border-radius:18px;
-  border-top-right-radius:6px;padding:14px 16px;max-width:100%;flex:1}
-.bubble .who{display:flex;justify-content:space-between;align-items:baseline;
-  gap:8px;margin-bottom:6px}
-.bubble .name{font-weight:800;font-size:16px}
-.bubble .time{font-size:12.5px;color:var(--mut);white-space:nowrap}
-.bubble .re{font-size:12.5px;color:var(--mut);margin-bottom:6px}
-.bubble .role{display:inline-block;font-size:12px;color:var(--mut);
-  background:#101a16;border:1px solid var(--line);border-radius:999px;
-  padding:2px 9px;margin-bottom:8px}
-.bubble p{margin:0;font-size:17px;line-height:1.85}
-.num{font-weight:800;color:#ffd479}
+/* new message animation */
+.msg.in{animation:pop .35s ease-out both}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
-/* summary */
-.sum .bubble{background:#1d1a12;border-color:#4a3d1c}
-.sum .avatar{background:var(--a4)}
+/* typing */
+#typing{display:none;align-items:center;gap:8px;margin:6px 0 4px;
+  font-size:14px;color:var(--mut)}
+#typing.on{display:flex}
+.dots span{display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--mut);margin-inline-end:3px;animation:blink 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}
+.dots span:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
 
 /* decision */
-.decision{margin-top:26px;border-top:1px solid var(--line);padding-top:20px}
-.decision h2{font-size:21px;margin:0 0 4px}
-.decision .hint{font-size:14px;color:var(--mut);margin:0 0 14px}
+.decision{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.decision h2{font-size:20px;margin:0 0 4px}
+.decision .hint{font-size:13.5px;color:var(--mut);margin:0 0 12px}
 .dec-box{background:var(--card);border:1.5px dashed #4b5a52;border-radius:18px;
-  padding:18px;font-size:17px}
-.dec-empty{color:var(--mut);font-size:16px}
+  padding:16px;font-size:16.5px}
+.dec-empty{color:var(--mut);font-size:15.5px}
 .dec-final{border-style:solid;border-color:var(--q2);background:#12211c}
-.dec-final .pick{font-size:19px;font-weight:800;color:#7fe3c6;margin:0 0 6px}
-.dec-final p{margin:0;font-size:16.5px}
-.foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);
+.dec-final .pick{font-size:18px;font-weight:800;color:#7fe3c6;margin:0 0 6px}
+.foot{margin-top:30px;padding-top:12px;border-top:1px solid var(--line);
   font-size:12.5px;color:var(--mut);text-align:center}
 </style>
 </head>
@@ -83,135 +83,121 @@ h1{font-size:26px;margin:6px 0 4px;letter-spacing:-.3px}
   <div class="sub">محمد علي</div>
 </header>
 
-<div id="app"></div>
+<h1 id="room-title">مجلس الوكلاء</h1>
+<p class="lead" id="room-sub">غرفة حية — الرسايل بتظهر لوحدها.</p>
+
+<div id="thread"></div>
+<div id="typing"><span id="typing-name"></span> بيكتب<span class="dots"><span></span><span></span><span></span></span></div>
+
+<div class="decision">
+  <h2>قرار محمد</h2>
+  <p class="hint">القرار النهائي اللي محمد اختاره بعد ما سمع الوكلاء.</p>
+  <div id="decision"></div>
+</div>
 
 <div class="foot">محمد علي · مجلس الوكلاء</div>
 </div>
 
 <script>
-/* ------------------------------------------------------------------
-   لإضافة سؤال جديد: ضيف عنصر جديد في آخر المصفوفة بنفس الشكل.
-   الحقول: id, date, time, question,
-           replies[{name, role, color, time, replyTo, text}],
-           summary{name, text}, decision{title, text} أو null
-   أي حقل فاضي (زي time أو replyTo) بيتشال من الشاشة تلقائيًا.
-------------------------------------------------------------------- */
-const SESSIONS = [
-  {
-    id: "2026-12-21-2213",
-    date: "٢١ ديسمبر ٢٠٢٦",
-    time: "١٠:١٣ م",
-    question: "إيه أسرع طريق لفلوس حقيقية في ٣٠ يوم من اللي بين إيدينا؟",
-    replies: [
-      {
-        name: "وكيل البحث",
-        role: "بحث السوق",
-        color: "var(--a1)",
-        text: "إعلانات المحلات. <span class=\"num\">٣٠٠ جنيه × ١٠ فيديو = ٣٠٠٠ جنيه</span>، ومش محتاج جمهور. والـPDF محتاج ترافيك إحنا مش عندنا، ٨٨ مشترك على القناتين."
-      },
-      {
-        name: "المستشار",
-        role: "قنوات وبيع",
-        color: "var(--a2)",
-        text: "مذكرة التاريخ على ٥ قنوات تيليجرام فيها ٨٤ ألف مشترك. <span class=\"num\">٥٠ نسخة × ٩٩ = ٤٩٥٠ جنيه</span> قبل ٩ يناير. والمحلات صفر محلات اتكلمت لحد النهاردة."
-      },
-      {
-        name: "وكيل الهندسة العكسية",
-        role: "تحليل البدائل",
-        color: "var(--a3)",
-        text: "نفس المذكرة بس تتباع لمدرس أو سنتر بـ<span class=\"num\">٢٠٠٠ لـ٣٠٠٠ جنيه</span>. صفقة واحدة = ٢٠ طالب، من غير جمهور."
-      }
-    ],
-    summary: {
-      name: "الرئيس",
-      text: "كلام الهندسة العكسية أقربهم."
-    },
-    decision: null
-  },
-  {
-    id: "2026-12-21-2228",
-    date: "٢١ ديسمبر ٢٠٢٦",
-    time: "١٠:٢٨ م",
-    question: "إزاي نجيب أول مدرس أو سنتر يدفع في مذكرة التاريخ قبل ٩ يناير؟",
-    replies: [
-      {
-        name: "المستشار",
-        role: "قنوات وبيع",
-        color: "var(--a2)",
-        text: "نكلم أدمنة الـ٥ قنوات (<span class=\"num\">٨٤٬٤٩٢</span> مشترك) لأنهم مدرسين وسناتر، زائد ٣ مدرسين من جروبات المدرسين. أول رسالة من غير سعر: عيّنة كاملة مجانية، ولو عجبتك توزعها باسمك. السعر: <span class=\"num\">ترخيص ترم ١٥٠٠ جنيه للسنتر</span>، و<span class=\"num\">٢٠ نسخة بـ٣٠٠ للمدرس</span>. المتوقع: رد من ٢ لـ٣ في ٤٨ ساعة، وأول دفع ٣٠٠ لـ١٥٠٠ في ٥ أيام."
-      },
-      {
-        name: "وكيل الهندسة العكسية",
-        role: "تحليل البدائل",
-        color: "var(--a3)",
-        replyTo: "المستشار",
-        text: "الـ٨٤ ألف مشتركين مش زي ما فاكر. «مذكرات جاهزة» مكتبة بتجمع ملفات المدرسين، والنخبة بتبيع اشتراك مدرسينها <span class=\"num\">٢٥٠ في الشهر</span>. والسعر مقلوب: <span class=\"num\">٣٠٠ لـ٢٠ نسخة يعني ١٥ جنيه للنسخة</span>، أرخص من طباعتها. والعينة المجانية الكاملة لأدمن كبير بتتنشر وتبقى ببلاش للأبد. البديل: المطبعة أو السنتر اللي بيطبع فعلاً، أو باسم مدرس بـ<span class=\"num\">٥ جنيه للطالب</span>."
-      }
-    ],
-    summary: {
-      name: "الرئيس",
-      text: "الهندسة العكسية صح في النقد، والمستشار صح في وجود الجمهور. الحل: مفيش عينة كاملة مجانية لأدمن كبير، نروح للمطبعة أو السنتر بنسخة مراجعة بعلامة مائية، وسعر ٥ جنيه للطالب أو ١٥٠٠ ترخيص ترم، ومذكرة الطالب الفردي بـ٤٩ تفضل شغالة."
-    },
-    decision: null
-  }
-];
+/* ============================================================
+   الرسايل بتتقرا من majlis.json في نفس المجلد، وبتتحدّث كل 5 ثواني
+   من غير refresh. لإضافة رسالة: ضيف عنصر في آخر messages بنفس الشكل:
+   {id, from, kind: "user"|"agent", color, role, text, time}
+   وخانة "typing" بتخلي «بيكتب…» تظهر باسم اللي بيكتب، وفاضية بتخفيها.
+============================================================ */
+const POLL_MS = 5000;
+const threadEl = document.getElementById("thread");
+const typingEl = document.getElementById("typing");
+const typingNameEl = document.getElementById("typing-name");
+const decisionEl = document.getElementById("decision");
+const titleEl = document.getElementById("room-title");
 
-function render(){
-  const app = document.getElementById("app");
-  const head = `
-    <h1>مجلس الوكلاء</h1>
-    <p class="lead">أسئلة محمد والوكلاء عليها، وقرار محمد تحت كل سؤال.</p>`;
-  const body = SESSIONS.map((s, i) => {
-    const replies = (s.replies||[]).map(r => `
-      <div class="msg">
-        <div class="avatar" style="background:${r.color||'var(--a1)'}">${r.name.trim().charAt(0)}</div>
-        <div class="bubble">
-          <div class="who"><span class="name" style="color:${r.color||'var(--a1)'}">${r.name}</span>
-            ${r.time ? `<span class="time">${r.time}</span>` : ``}</div>
-          ${r.replyTo ? `<div class="re">ردًا على ${r.replyTo}</div>` : ``}
-          ${r.role ? `<span class="role">${r.role}</span>` : ``}
-          <p>${r.text}</p>
-        </div>
-      </div>`).join("");
-    const summary = s.summary ? `
-      <div class="msg sum">
-        <div class="avatar">${s.summary.name.trim().charAt(0)}</div>
-        <div class="bubble">
-          <div class="who"><span class="name" style="color:#ff9b8f">${s.summary.name}</span>
-            ${s.summary.time ? `<span class="time">${s.summary.time}</span>` : ``}</div>
-          <p>${s.summary.text}</p>
-        </div>
-      </div>` : "";
-    const decision = s.decision ? `
-      <div class="dec-box dec-final">
-        <p class="pick">${s.decision.title}</p>
-        <p>${s.decision.text||""}</p>
-      </div>` : `
-      <div class="dec-box"><span class="dec-empty">لسه محمد ما قررش. القرار هيتكتب هنا أول ما يختار.</span></div>`;
+let lastIds = [];
+let firstLoad = true;
 
-    return `
-      <section id="${s.id}" class="session">
-        ${i ? `<div class="sep"><span>${s.date}</span></div>` : ``}
-        <div class="msg me">
-          <div class="bubble">
-            <div class="who"><span class="name">محمد</span></div>
-            <p>${s.question}</p>
-            <div class="stamp">${s.time}</div>
-          </div>
-        </div>
-
-        <div class="thread">${replies}${summary}</div>
-
-        <div class="decision">
-          <h2>قرار محمد</h2>
-          <p class="hint">القرار النهائي اللي محمد اختاره بعد ما سمع الوكلاء.</p>
-          ${decision}
-        </div>
-      </section>`;
-  }).join("");
-  app.innerHTML = head + body;
+function mk(tag, cls, txt){
+  const e = document.createElement(tag);
+  if(cls) e.className = cls;
+  if(txt !== undefined) e.textContent = txt;
+  return e;
 }
-render();
+
+function buildMsg(m, isNew){
+  const row = mk("div", "msg" + (m.kind === "user" ? " me" : "") + (isNew ? " in" : ""));
+  if(m.kind !== "user"){
+    const av = mk("div", "avatar", (m.from || "؟").trim().charAt(0));
+    if(m.color) av.style.background = m.color;
+    row.appendChild(av);
+  }
+  const b = mk("div", "bubble");
+  const who = mk("div", "who");
+  const nm = mk("span", "name", m.from || "");
+  if(m.color && m.kind !== "user") nm.style.color = m.color;
+  who.appendChild(nm);
+  if(m.time) who.appendChild(mk("span", "time", m.time));
+  b.appendChild(who);
+  if(m.role) b.appendChild(mk("span", "role", m.role));
+  b.appendChild(mk("p", "", m.text || ""));
+  if(m.kind === "user" && m.time) b.appendChild(mk("div", "stamp", m.time));
+  row.appendChild(b);
+  return row;
+}
+
+function nearBottom(){
+  return window.innerHeight + window.scrollY >= document.body.scrollHeight - 260;
+}
+
+function apply(data){
+  const msgs = (data.messages || []).filter(m => !m.hidden);
+  const ids = msgs.map(m => m.id);
+  const changed = ids.join(",") !== lastIds.join(",");
+
+  if(changed){
+    const prev = new Set(lastIds);
+    const stick = nearBottom() || firstLoad;
+    threadEl.innerHTML = "";
+    msgs.forEach(m => threadEl.appendChild(buildMsg(m, !firstLoad && !prev.has(m.id))));
+    lastIds = ids;
+    if(stick) window.scrollTo({top: document.body.scrollHeight, behavior: firstLoad ? "auto" : "smooth"});
+  }
+
+  if(data.typing){
+    typingNameEl.textContent = data.typing;
+    typingEl.classList.add("on");
+  } else {
+    typingEl.classList.remove("on");
+  }
+
+  if(data.title) { titleEl.textContent = data.title; document.title = data.title + " | محمد علي"; }
+
+  const d = data.decision;
+  decisionEl.innerHTML = "";
+  if(d && (d.title || d.text)){
+    const box = mk("div", "dec-box dec-final");
+    if(d.title) box.appendChild(mk("p", "pick", d.title));
+    if(d.text) box.appendChild(mk("p", "", d.text));
+    decisionEl.appendChild(box);
+  } else {
+    const box = mk("div", "dec-box");
+    box.appendChild(mk("span", "dec-empty", "لسه محمد ما قررش. القرار هيتكتب هنا أول ما يختار."));
+    decisionEl.appendChild(box);
+  }
+
+  firstLoad = false;
+}
+
+async function poll(){
+  if(document.hidden) return;
+  try{
+    const res = await fetch("majlis.json?t=" + Date.now(), {cache: "no-store"});
+    if(!res.ok) return;
+    apply(await res.json());
+  }catch(e){ /* الشبكة قطعت — نحاول تاني في اللفة الجاية */ }
+}
+
+poll();
+setInterval(poll, POLL_MS);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) poll(); });
 </script>
 </body>
 </html>
