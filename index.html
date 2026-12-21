@@ -134,7 +134,7 @@ function buildMsg(m, isNew){
   const nm = mk("span", "name", m.from || "");
   if(m.color && m.kind !== "user") nm.style.color = m.color;
   who.appendChild(nm);
-  if(m.time) who.appendChild(mk("span", "time", m.time));
+  if(m.time && m.kind !== "user") who.appendChild(mk("span", "time", m.time));
   b.appendChild(who);
   if(m.role) b.appendChild(mk("span", "role", m.role));
   b.appendChild(mk("p", "", m.text || ""));
