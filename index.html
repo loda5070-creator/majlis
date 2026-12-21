@@ -29,14 +29,15 @@ h1{font-size:26px;margin:6px 0 4px;letter-spacing:-.3px}
 .sep::before,.sep::after{content:"";height:1px;background:var(--line);flex:1}
 .sep span{font-size:13px;color:var(--mut);white-space:nowrap}
 
-/* question */
-.q{display:flex;justify-content:center;margin:26px 0 10px}
-.q .bubble{background:linear-gradient(180deg,var(--q2),var(--q));
-  color:#fff;border-radius:20px;padding:16px 18px;max-width:92%;
+/* question (محمد's own message) */
+.msg.me{justify-content:flex-end;margin:28px 0 12px}
+.msg.me .bubble{flex:0 1 auto;max-width:88%;
+  background:linear-gradient(180deg,var(--q2),var(--q));border:none;color:#fff;
+  border-top-right-radius:18px;border-top-left-radius:6px;
   box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.q .who{font-size:13px;opacity:.85;margin-bottom:6px}
-.q .txt{font-size:19px;font-weight:700;line-height:1.75}
-.q .stamp{font-size:12.5px;opacity:.8;margin-top:8px;text-align:left}
+.msg.me .name{color:#fff;font-size:15px}
+.msg.me p{font-size:18.5px;font-weight:700;line-height:1.8}
+.msg.me .stamp{font-size:12.5px;opacity:.85;margin-top:8px;text-align:left}
 
 /* replies */
 .thread{margin:22px 0 8px}
@@ -191,11 +192,11 @@ function render(){
     return `
       <section id="${s.id}" class="session">
         ${i ? `<div class="sep"><span>${s.date}</span></div>` : ``}
-        <div class="q">
+        <div class="msg me">
           <div class="bubble">
-            <div class="who">سؤال محمد</div>
-            <div class="txt">${s.question}</div>
-            <div class="stamp">${s.date} · ${s.time}</div>
+            <div class="who"><span class="name">محمد</span></div>
+            <p>${s.question}</p>
+            <div class="stamp">${s.time}</div>
           </div>
         </div>
 
